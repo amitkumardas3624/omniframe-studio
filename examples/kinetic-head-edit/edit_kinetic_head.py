@@ -56,13 +56,12 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     for stale in OUT.glob("f*.png"):
         stale.unlink()
-    cards = []
     frames = []
     for index, (start, duration, word) in enumerate(SEGMENTS):
-        folder = OUT / ("shot%d" % index)
+        folder = OUT / f"shot{index}"
         folder.mkdir(parents=True, exist_ok=True)
         subprocess.run([
-            "ffmpeg", "-y", "-v", "error", "-ss", "%.3f" % start, "-t", "%.3f" % duration,
+            "ffmpeg", "-y", "-v", "error", "-ss", f"{start:.3f}", "-t", f"{duration:.3f}",
             "-i", SOURCE, "-r", str(FPS), "-vf", "scale=1280:720",
             str(folder / "f%05d.png"),
         ], check=True)
@@ -77,7 +76,7 @@ def build():
             shot = ImageEnhance.Contrast(shot).enhance(1.05)
             frames.append(shot)
     for number, image in enumerate(frames):
-        image.save(OUT / ("f%05d.png" % number))
+        image.save(OUT / f"f{number:05d}.png")
     print("frames", len(frames), "seconds", round(len(frames) / float(FPS), 2))
 
 def cut_audio():
@@ -85,15 +84,15 @@ def cut_audio():
     work.mkdir(parents=True, exist_ok=True)
     target = work / "edited.m4a"
     args = ["ffmpeg", "-y", "-v", "error"]
-    for start, duration, word in SEGMENTS:
-        args += ["-ss", "%.3f" % start, "-t", "%.3f" % duration, "-i", SOURCE]
+    for start, duration, _word in SEGMENTS:
+        args += ["-ss", f"{start:.3f}", "-t", f"{duration:.3f}", "-i", SOURCE]
     count = len(SEGMENTS)
     chains = []
     labels = []
     for index in range(count):
-        chains.append("[%d:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[a%d]" % (index, index))
-        labels.append("[a%d]" % index)
-    graph = ";".join(chains) + ";" + "".join(labels) + "concat=n=%d:v=0:a=1[out]" % count
+        chains.append(f"[{index}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[a{index}]")
+        labels.append(f"[a{index}]")
+    graph = ";".join(chains) + ";" + "".join(labels) + f"concat=n={count}:v=0:a=1[out]"
     args += ["-filter_complex", graph, "-map", "[out]", "-c:a", "aac", "-b:a", "160k", str(target)]
     subprocess.run(args, check=True)
     return target
