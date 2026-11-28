@@ -60,3 +60,11 @@ about 45 percent too small.
 3. **Per-card optical size.** The reference sizes each card by eye; the
    template approximates from the sampled frames.
 4. **The brush marks** are generated arcs, not the reference hand strokes.
+
+
+## The per-beat sweep
+
+Sweeping every half second (251 comparisons) puts this template at a mean of
+6.15 and a median of 4.96, with a worst beat of 26.26 at the 9.36 s card.
+The worst beats are the decorative ones: the radiating rays, the halftone
+fill and the brush arcs.

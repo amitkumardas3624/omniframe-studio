@@ -117,31 +117,31 @@
         set("centre2", easeInOut(centreIn) * (1 - easeInOut(seg(t, 7.35, 7.6))), "");
         set("centre3", easeInOut(centreIn) * easeInOut(swap), "");
 
-        var wash = seg(t, 7.55, 7.95);
+        var wash = seg(t, 8.4, 8.5);
         set("glow", 1 - easeInOut(wash), "");
         set("wash", easeInOut(wash), "");
-        var introIn = seg(t, 8.0, 8.5);
-        set("intro", easeInOut(introIn) * (1 - easeInOut(seg(t, 8.7, 9.0))),
+        var introIn = seg(t, 8.5, 8.95);
+        set("intro", easeInOut(introIn) * (1 - easeInOut(seg(t, 9.2, 9.45))),
             "scale(" + (0.86 + 0.14 * outExpo(introIn)) + ")");
-        set("tick", easeInOut(introIn) * (1 - easeInOut(seg(t, 8.7, 9.0))),
+        set("tick", easeInOut(introIn) * (1 - easeInOut(seg(t, 9.2, 9.45))),
             "scale(" + (0.7 + 0.3 * outExpo(introIn)) + ")");
-        var stackIn = seg(t, 8.6, 9.15);
-        var stackOut = seg(t, 11.0, 11.4);
+        var stackIn = seg(t, 9.1, 9.6);
+        var stackOut = seg(t, 10.9, 11.25);
         var stackAlpha = easeInOut(stackIn) * (1 - easeInOut(stackOut));
         set("stack", stackAlpha, "");
         set("stackTop", stackAlpha, "");
-        set("stackWhite", easeInOut(seg(t, 9.8, 10.3)) * (1 - easeInOut(stackOut)), "");
-        set("stackSub", easeInOut(seg(t, 10.2, 10.6)) * (1 - easeInOut(stackOut)), "");
-        set("stackBlack", easeInOut(seg(t, 10.5, 10.9)) * (1 - easeInOut(stackOut)), "");
+        set("stackWhite", easeInOut(seg(t, 9.95, 10.4)) * (1 - easeInOut(stackOut)), "");
+        set("stackSub", easeInOut(seg(t, 10.3, 10.65)) * (1 - easeInOut(stackOut)), "");
+        set("stackBlack", easeInOut(seg(t, 10.6, 10.95)) * (1 - easeInOut(stackOut)), "");
 
-        var badgeIn = seg(t, 11.7, 12.4);
-        var badgeOut = seg(t, 12.9, 13.3);
+        var badgeIn = seg(t, 11.15, 11.7);
+        var badgeOut = seg(t, 12.85, 13.2);
         set("badge", easeInOut(badgeIn) * (1 - easeInOut(badgeOut)),
             "scale(" + (0.2 + 0.8 * outBack(badgeIn)) + ")");
-        set("badgeText", easeInOut(seg(t, 11.9, 12.4)) * (1 - easeInOut(badgeOut)), "");
+        set("badgeText", easeInOut(seg(t, 11.3, 11.7)) * (1 - easeInOut(badgeOut)), "");
 
-        var contactIn = seg(t, 12.9, 13.5);
-        var contactOut = seg(t, 15.0, 15.3);
+        var contactIn = seg(t, 12.95, 13.5);
+        var contactOut = seg(t, 14.95, 15.1);
         var contactAlpha = easeInOut(contactIn) * (1 - easeInOut(contactOut));
         set("contact", contactAlpha, "");
         set("contactChip", contactAlpha, "");
@@ -149,7 +149,7 @@
         set("site", easeInOut(seg(t, 13.45, 13.85)) * (1 - easeInOut(contactOut)), "");
         set("handles", easeInOut(seg(t, 13.7, 14.1)) * (1 - easeInOut(contactOut)), "");
 
-        set("endCard", seg(t, 15.2, 15.5), "");
+        set("endCard", seg(t, 15.0, 15.08), "");
     };
 
     window.seek(window.__OMNIFRAME_FRAME__ / window.__OMNIFRAME_FPS__);

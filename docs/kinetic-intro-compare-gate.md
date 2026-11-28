@@ -70,3 +70,21 @@ gate will pass a template whose lettering is visibly not the same.
 
 None of these are gaps in the machinery: they are gaps in what this engine can
 express, and they are named rather than averaged away.
+
+
+## The second pass: aligning to the measured boundaries
+
+A per-beat sweep (every half second, 187 comparisons) found two boundary
+errors that a few sampled frames had hidden. The reference background flips
+from light to yellow at 8.46 s and from yellow to black at 15.08 s; the
+template was flipping at 7.79 s and 15.29 s, so its whole second half ran
+about two thirds of a second early and its end card about a fifth of a second
+late. The wash and the end card were moved onto the measured boundaries.
+
+The sweep also showed that the reference has no white flash frames, so the
+flash that was briefly added to the railway template was removed again.
+
+After the correction the swept mean for this template is 17.23 with a median
+of 15.38 and a worst beat of 32.56, against 21.4 and 112.84 before. The worst
+beats are now all in the 6.3 to 7.1 s ring scene, where the ring crop and the
+type size differ.
